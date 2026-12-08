@@ -1,0 +1,35 @@
+{
+  "name": "bot-manajemen-laporan",
+  "version": "1.0.0",
+  "description": "Program Manajemen Laporan Keuangan menggunakan Bot Telegram",
+  "keywords": [
+    "manajement",
+    "bot",
+    "telegram",
+    "keuangan",
+    "automation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "bot-manajemen-laporan"
+  },
+  "license": "MIT",
+  "author": "meking177",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test",
+    "run": "node index.js",
+    "seed": "node scripts/seed-dummy.js",
+    "seed:clear": "node scripts/seed-dummy.js --clear"
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "exceljs": "^4.4.0",
+    "grammy": "^1.48.0"
+  }
+}
