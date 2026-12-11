@@ -76,7 +76,7 @@ test("validasi menolak input yang tidak masuk akal", () => {
   repository.close();
 });
 
-test("export menulis kolom dan saldo berjalan sesuai format", async () => {
+test("export menulis satu sheet Buku_Kas_Gudang sesuai standar agent.md", async () => {
   const { repository, service } = createService();
   const exporter = createExportService();
   const period = parsePeriod("12 2026");
@@ -97,31 +97,88 @@ test("export menulis kolom dan saldo berjalan sesuai format", async () => {
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.load(buffer);
 
-  const sheet = workbook.getWorksheet("Kas Gudang");
+  assert.deepEqual(workbook.worksheets.map((ws) => ws.name), ["Buku_Kas_Gudang"]);
+
+  const sheet = workbook.getWorksheet("Buku_Kas_Gudang");
   assert.ok(sheet);
-  assert.deepEqual(
-    sheet.getRow(1).values.slice(1),
-    [
-      "Budget",
-      "Tanggal",
-      "Bulan",
-      "Tahun",
-      "Pengeluaran",
-      "Satuan",
-      "Quantity",
-      "Harga Satuan",
-      "Total Harga",
-      "Total Pengeluaran",
-      "Sisa Pengeluaran",
-    ],
+
+  // Judul & subjudul
+  assert.equal(sheet.getCell("A1").value, "LAPORAN BUKU KAS OPERASIONAL GUDANG");
+  assert.equal(
+    sheet.getCell("A2").value,
+    "Periode: 01/12/2026 – 31/12/2026 | Mata Uang: IDR (Rp)",
   );
 
-  assert.equal(sheet.getCell("A2").value, 5_000_000);
-  assert.equal(sheet.getCell("J2").value, 0);
-  assert.equal(sheet.getCell("K2").value, 5_000_000);
-  assert.equal(sheet.getCell("I4").value, 450_000);
-  assert.equal(sheet.getCell("J4").value, 600_000);
-  assert.equal(sheet.getCell("K4").value, 4_400_000);
+  // KPI cards (rumus dinamis)
+  assert.deepEqual(sheet.getCell("A5").value, { formula: "SUM(G9:G11)" });
+  assert.deepEqual(sheet.getCell("C5").value, { formula: "SUM(H9:H11)" });
+  assert.deepEqual(sheet.getCell("F5").value, { formula: "G12-H12" });
+  assert.deepEqual(sheet.getCell("I5").value, { formula: "COUNTA(A9:A11)" });
+
+  // Header tabel baris 8
+  assert.deepEqual(sheet.getRow(8).values.slice(1, 11), [
+    "No",
+    "Tanggal",
+    "Uraian Transaksi",
+    "Satuan",
+    "Qty",
+    "Harga Satuan",
+    "Kas Masuk",
+    "Kas Keluar",
+    "Saldo Kas",
+    "Catatan",
+  ]);
+
+  // Data row 9 (dana masuk)
+  assert.equal(sheet.getCell("A9").value, 1);
+  assert.equal(sheet.getCell("B9").value.toISOString().slice(0, 10), "2026-12-01");
+  assert.equal(sheet.getCell("B9").numFmt, "dd/mm/yyyy");
+  assert.equal(sheet.getCell("C9").value, "Dana awal");
+  assert.equal(sheet.getCell("G9").value, 5_000_000);
+  assert.equal(sheet.getCell("H9").value, 0);
+  assert.deepEqual(sheet.getCell("I9").value, { formula: "G9-H9" });
+
+  // Data row 10 (pengeluaran) - kas keluar rumus dinamis
+  assert.equal(sheet.getCell("A10").value, 2);
+  assert.equal(sheet.getCell("E10").value, 2);
+  assert.equal(sheet.getCell("F10").value, 75000);
+  assert.equal(sheet.getCell("G10").value, 0);
+  assert.deepEqual(sheet.getCell("H10").value, { formula: "E10*F10" });
+  assert.deepEqual(sheet.getCell("I10").value, { formula: "I9+G10-H10" });
+
+  // Data row 11
+  assert.deepEqual(sheet.getCell("H11").value, { formula: "E11*F11" });
+  assert.deepEqual(sheet.getCell("I11").value, { formula: "I10+G11-H11" });
+
+  // Baris TOTAL
+  assert.equal(sheet.getCell("A12").value, "TOTAL");
+  assert.deepEqual(sheet.getCell("G12").value, { formula: "SUM(G9:G11)" });
+  assert.deepEqual(sheet.getCell("H12").value, { formula: "SUM(H9:H11)" });
+  assert.deepEqual(sheet.getCell("I12").value, { formula: "G12-H12" });
+
+  // Blok tanda tangan
+  assert.equal(sheet.getCell("B15").value, "Dibuat Oleh,");
+  assert.equal(sheet.getCell("B19").value, "Kepala Gudang");
+  assert.equal(sheet.getCell("H15").value, "Disetujui Oleh,");
+  assert.equal(sheet.getCell("H19").value, "Pimpinan");
+
+  // Freeze, filter, page setup
+  assert.equal(sheet.views[0].state, "frozen");
+  assert.equal(sheet.views[0].ySplit, 8);
+  const autoFilter = sheet.autoFilter;
+  if (typeof autoFilter === "string") {
+    assert.equal(autoFilter, "A8:J8");
+  } else {
+    assert.equal(autoFilter.from.row, 8);
+    assert.equal(autoFilter.from.column, 1);
+    assert.equal(autoFilter.to.row, 8);
+    assert.equal(autoFilter.to.column, 10);
+  }
+  assert.equal(sheet.pageSetup.paperSize, 9);
+  assert.equal(sheet.pageSetup.orientation, "landscape");
+  assert.equal(sheet.pageSetup.fitToPage, true);
+  assert.equal(sheet.pageSetup.fitToWidth, 1);
+  assert.equal(sheet.pageSetup.fitToHeight, 0);
 
   repository.close();
 });

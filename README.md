@@ -169,21 +169,20 @@ Data selain dummy tidak disentuh.
 
 ## Struktur file Excel
 
-Sheet utama bernama **Kas Gudang**:
+Export menghasilkan **1 worksheet** bernama **Buku_Kas_Gudang** (A4 landscape, siap cetak, freeze header + auto filter).
 
-| Budget | Tanggal | Bulan | Tahun | Pengeluaran | Satuan | Quantity | Harga Satuan | Total Harga | Total Pengeluaran | Sisa Pengeluaran |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 5000000 | 1 | Desember | 2026 | Dana awal | - | | | | 0 | 5000000 |
-| | 2 | Desember | 2026 | Cat Tembok | pcs | 2 | 75000 | 150000 | 150000 | 4850000 |
+Layout utama:
 
-Arti kolom:
+- **Baris 1-2**: judul laporan dan periode (`Periode: <awal> – <akhir> | Mata Uang: IDR (Rp)`).
+- **Baris 4-5 (KPI)**: Total Kas Masuk, Total Kas Keluar, Sisa Saldo Kas, Total Transaksi (rumus Excel dinamis).
+- **Baris 8 (header tabel)**:
+  | No | Tanggal | Uraian Transaksi | Satuan | Qty | Harga Satuan | Kas Masuk | Kas Keluar | Saldo Kas | Catatan |
+  |---|---|---|---|---|---|---|---:|---:|---:|---:|---|
+- **Data (mulai baris 9)**: transaksi urut periode. `Kas Keluar` dihitung dengan rumus `Qty x Harga Satuan`; `Saldo Kas` dihitung berjalan (`saldo sebelumnya + kas masuk - kas keluar`).
+- **Baris TOTAL**: total kas masuk/keluar dan saldo akhir (rumus `SUM`/delta).
+- **Blok tanda tangan**: area "Dibuat Oleh (Kepala Gudang)" dan "Disetujui Oleh (Pimpinan)".
 
-- **Budget**: dana masuk pada baris tersebut.
-- **Total Harga**: `Quantity × Harga Satuan`.
-- **Total Pengeluaran**: akumulasi pengeluaran sampai baris itu.
-- **Sisa Pengeluaran**: total budget dikurangi akumulasi pengeluaran.
-
-File juga punya sheet **Ringkasan** dan **Rincian**. Sheet Rincian memuat ID transaksi dan catatan, sehingga memudahkan pencarian saat mau edit atau hapus lewat bot.
+Semua total/saldo memakai rumus Excel (bukan angka statis) agar tetap benar jika file diedit manual.
 
 ## Struktur project
 
