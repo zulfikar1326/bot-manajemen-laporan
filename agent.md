@@ -1,8 +1,7 @@
 # Project Instructions — Bot Manajemen Laporan Kas Gudang
 
 ## Tech Stack & Architecture
-- Runtime: Node.js (ESM), Telegram Bot (`grammy`), Database (`better-sqlite3` / SQLite WAL), Excel Generator (`exceljs`).
-- Pertahankan arsitektur layer yang sudah ada (`repositories`, `services`, `presenters`, `views`).
+- Pertahankan arsitektur layer yang sudah ada
 
 ## Standar Desain & Template Excel (`src/services/export.service.js`)
 Setiap pembuatan atau pembaruan fitur export `.xlsx` WAJIB mengikuti spesifikasi berikut tanpa penyimpangan:

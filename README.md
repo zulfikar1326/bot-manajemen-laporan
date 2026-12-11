@@ -167,6 +167,28 @@ npm run seed:clear
 
 Data selain dummy tidak disentuh.
 
+## Simulasi export (lintas bulan, aman)
+
+Untuk melihat hasil export tanpa menyentuh database asli, pakai script simulasi. Script ini memakai 10 data dummy lintas bulan (Nov 2026, Des 2026, Jan 2027) di DB in-memory (`:memory:`), lalu menghasilkan file Excel ke `data/simulations/`.
+
+```bash
+npm run simulate
+```
+
+File yang dihasilkan:
+- `data/simulations/simulasi-2026-11.xlsx`
+- `data/simulations/simulasi-2026-12.xlsx`
+- `data/simulations/simulasi-2027-01.xlsx`
+- `data/simulations/simulasi-semua.xlsx`
+
+Hapus file simulasi:
+
+```bash
+npm run simulate:clear
+```
+
+Catatan: simulasi tidak mengubah `data/kas-gudang.db`.
+
 ## Struktur file Excel
 
 Export menghasilkan **1 worksheet** bernama **Buku_Kas_Gudang** (A4 landscape, siap cetak, freeze header + auto filter).
