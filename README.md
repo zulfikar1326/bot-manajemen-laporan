@@ -202,7 +202,6 @@ Layout utama:
   |---|---|---|---|---|---|---|---:|---:|---:|---:|---|
 - **Data (mulai baris 9)**: transaksi urut periode. `Kas Keluar` dihitung dengan rumus `Qty x Harga Satuan`; `Saldo Kas` dihitung berjalan (`saldo sebelumnya + kas masuk - kas keluar`).
 - **Baris TOTAL**: total kas masuk/keluar dan saldo akhir (rumus `SUM`/delta).
-- **Blok tanda tangan**: area "Dibuat Oleh (Kepala Gudang)" dan "Disetujui Oleh (Pimpinan)".
 
 Semua total/saldo memakai rumus Excel (bukan angka statis) agar tetap benar jika file diedit manual.
 

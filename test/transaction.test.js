@@ -156,12 +156,6 @@ test("export menulis satu sheet Buku_Kas_Gudang sesuai standar agent.md", async 
   assert.deepEqual(sheet.getCell("H12").value, { formula: "SUM(H9:H11)" });
   assert.deepEqual(sheet.getCell("I12").value, { formula: "G12-H12" });
 
-  // Blok tanda tangan
-  assert.equal(sheet.getCell("B15").value, "Dibuat Oleh,");
-  assert.equal(sheet.getCell("B19").value, "Kepala Gudang");
-  assert.equal(sheet.getCell("H15").value, "Disetujui Oleh,");
-  assert.equal(sheet.getCell("H19").value, "Pimpinan");
-
   // Freeze, filter, page setup
   assert.equal(sheet.views[0].state, "frozen");
   assert.equal(sheet.views[0].ySplit, 8);

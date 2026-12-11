@@ -431,39 +431,6 @@ function buildSheet(workbook, { transactions, period }) {
 
   totalRow.height = 22;
 
-  // --- Signature block ---
-  const sigStart = totalRowNum + 3;
-  // Row sigStart: "Dibuat Oleh," / "Disetujui Oleh,"
-  worksheet.mergeCells(`B${sigStart}:C${sigStart}`);
-  worksheet.mergeCells(`H${sigStart}:I${sigStart}`);
-  const madeBy = worksheet.getCell(`B${sigStart}`);
-  madeBy.value = "Dibuat Oleh,";
-  setFont(madeBy, { size: 11, color: { argb: COLORS.text } });
-  madeBy.alignment = { horizontal: "center", vertical: "middle" };
-
-  const approvedBy = worksheet.getCell(`H${sigStart}`);
-  approvedBy.value = "Disetujui Oleh,";
-  setFont(approvedBy, { size: 11, color: { argb: COLORS.text } });
-  approvedBy.alignment = { horizontal: "center", vertical: "middle" };
-
-  // 3 empty rows for signature space
-  for (let i = 1; i <= 3; i += 1) {
-    worksheet.getRow(sigStart + i).height = 22;
-  }
-
-  const sigNameRow = sigStart + 4;
-  worksheet.mergeCells(`B${sigNameRow}:C${sigNameRow}`);
-  worksheet.mergeCells(`H${sigNameRow}:I${sigNameRow}`);
-  const gudang = worksheet.getCell(`B${sigNameRow}`);
-  gudang.value = "Kepala Gudang";
-  setFont(gudang, { bold: true, size: 11, color: { argb: COLORS.text } });
-  gudang.alignment = { horizontal: "center", vertical: "middle" };
-
-  const pimpinan = worksheet.getCell(`H${sigNameRow}`);
-  pimpinan.value = "Pimpinan";
-  setFont(pimpinan, { bold: true, size: 11, color: { argb: COLORS.text } });
-  pimpinan.alignment = { horizontal: "center", vertical: "middle" };
-
   // --- Auto-fit column widths ---
   // Include total row values for width estimation
   const totalRowForWidth = {

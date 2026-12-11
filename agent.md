@@ -47,9 +47,6 @@ Gunakan font **`Calibri`** (atau `Arial`) secara seragam di seluruh sel, dengan 
 - **Baris `<lastRow + 1>` (Baris TOTAL):**
   - `A:F` merged: `TOTAL` (Right, Bold).
   - `G`: `=SUM(G9:G<lastRow>)` | `H`: `=SUM(H9:H<lastRow>)` | `I`: `=G<totalRow>-H<totalRow>`.
-- **Blok Tanda Tangan (`<totalRow + 3>` s.d. `<totalRow + 7>`):**
-  - Kiri (`B:C`): `Dibuat Oleh,` / `Kepala Gudang` (jarak 3 baris kosong untuk tanda tangan).
-  - Kanan (`H:I`): `Disetujui Oleh,` / `Pimpinan` (jarak 3 baris kosong untuk tanda tangan).
 
 ### 4. Kerapihan Otomatis & Siap Cetak
 - **Freeze Pane & AutoFilter:** Kunci baris header (`views: [{ state: 'frozen', ySplit: 8 }]`) dan aktifkan `autoFilter` pada `A8:J8`.
