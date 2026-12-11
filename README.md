@@ -1,6 +1,6 @@
 <div align="center">
 
-# Bot Kas Gudang
+# Bot Manajemnt Kas
 
 Bot Telegram untuk mencatat kas masuk dan pengeluaran gudang, melihat laporan per periode, dan mengekspor buku kas ke Excel.
 
